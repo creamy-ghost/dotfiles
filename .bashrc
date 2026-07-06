@@ -3,12 +3,13 @@
 #
 
 source ~/.private_bashrc
+source ~/.secrets
 
 # aliases
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias config='/usr/bin/git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
-alias neofetch='clear && neofetch'
+alias neofetch='fastfetch'
 alias fastget='aria2c -j 4 -x 2 -s 2 -k 1M -c -m 5 --file-allocation=falloc'
 alias turboget='aria2c -x 16 -s 16 -c -k 1M -m 0 --file-allocation=falloc'
 # stupid 502 server issues:
@@ -37,5 +38,4 @@ export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init --path)"
 eval "$(pyenv init -)"
-export CONTEXT7_API_KEY=REDACTED
-export GITHUB_TOKEN=REDACTED
+
