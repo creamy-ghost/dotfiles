@@ -1,0 +1,7 @@
+[http]
+	postBuffer = 1048576000
+[user]
+	email = godeater2579@gmail.com
+	name = alisa
+[pull]
+	rebase = false
