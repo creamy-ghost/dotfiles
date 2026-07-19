@@ -8,6 +8,15 @@ source ~/.secrets
 # aliases
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
+alias cat='bat --paging=never'
+alias tree='eza --icons=auto --tree'
+alias find='fd'
+alias t='tldr'
+alias http='httpie'
+alias ghc='gh copilot'
+alias man='batman'
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+export BAT_THEME="Dracula"
 alias config='/usr/bin/git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
 alias neofetch='fastfetch'
 alias fastget='aria2c -j 4 -x 2 -s 2 -k 1M -c -m 5 --file-allocation=falloc'

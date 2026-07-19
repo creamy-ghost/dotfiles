@@ -1,2 +1,38 @@
 # Files to ignore globally in git
 .secrets
+# Cache and temp
+.cache/
+tmp/
+.go/
+.cargo/
+.npm/
+.nvm/
+.pyenv/
+.rustup/
+.local/share/Trash/
+.local/share/opencode/
+.steam/
+.steampath
+.steampid
+.DS_Store
+*.swp
+*.swo
+# Zsh plugin manager repos
+.config/zsh/plugins/
+.config/zsh/site-functions/
+
+# Large project dirs (they have their own git)
+Projects/
+Courses/
+Books/
+
+# Downloads and media
+Downloads/
+Videos/
+Music/
+Pictures/
+
+# Other repos
+.9router/
+.antigravity/
+.dotfiles/
