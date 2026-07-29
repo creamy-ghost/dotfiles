@@ -37,3 +37,10 @@ Pictures/
 .antigravity/
 .dotfiles/
 .private_bashrc
+
+# Privacy / transient
+.ICEauthority
+.bash_history
+.ServiceHub/
+
+**/.claude/settings.local.json
