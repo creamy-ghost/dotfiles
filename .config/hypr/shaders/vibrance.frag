@@ -1,10 +1,44 @@
 #version 300 es
 
 // Vibrance Shader for Hyprland - Enhances color vibrance while preserving skin tones
-// Override intensity by editing VIBRANCE_INTENSITY below (range -1.0 to 1.0)
+//  by: khing
 
-#define VIBRANCE_INTENSITY 0.6
-#define SHADER_VIBRANCE_SKIN_TONE_PROTECTION 0.75
+// Dev notes:
+// This shader enhances perceived color saturation in a more natural way than
+// simple saturation adjustment. It adds vibrance while preserving skin tones
+// and avoiding color clipping.
+
+
+
+/* 
+To override this parameters create a file named './vibrance.inc'
+We only need to match the file name and use 'inc' to incdicate that
+ this is an "include" file
+  
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ //file: ./vibrance.inc                                                     │
+  │ // Vibrance level: -1.0 to 1.0                                             │
+  │ // Positive values increase vibrance, negative values decrease it          │
+  │ #define VIBRANCE_INTENSITY 1.0                                             │
+  │                                                                            │
+  │ // Balance: 0.0 to 1.0                                                     │
+  │ // Controls preservation of skin tones (higher values preserve skin tones  │
+  │ more)                                                                      │
+  │ #define SHADER_VIBRANCE_SKIN_TONE_PROTECTION 0.75                          │
+  │                                                                            │
+  └────────────────────────────────────────────────────────────────────────────┘
+ */
+
+#ifndef VIBRANCE_INTENSITY
+    #define VIBRANCE_INTENSITY 1.0  // Default fallback value
+#endif
+
+// Balance: 0.0 to 1.0
+// Controls preservation of skin tones (higher values preserve skin tones more)
+#ifndef SHADER_VIBRANCE_SKIN_TONE_PROTECTION
+    #define SHADER_VIBRANCE_SKIN_TONE_PROTECTION 0.75  // Default fallback value
+#endif
+
 precision highp float;
 in vec2 v_texcoord;
 out vec4 fragColor;
