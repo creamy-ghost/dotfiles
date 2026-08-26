@@ -2,9 +2,8 @@
 	excludesFile = ~/.config/git/ignore
 [http]
 	postBuffer = 1048576000
-[user]
-	email = godeater2579@gmail.com
-	name = alisa
+[include] # identity lives in untracked ~/.gitconfig-private
+	path = ~/.gitconfig-private
 [pull]
 	rebase = false
 [alias]

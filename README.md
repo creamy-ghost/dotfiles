@@ -1,19 +1,36 @@
-# Dotfiles
-[Tracking dotfiles directly with Git](https://wiki.archlinux.org/title/Dotfiles#Tracking_dotfiles_directly_with_Git)
+# dotfiles
 
-# Workflow
-- [Arch linux](https://wiki.archlinux.org/title/Arch_Linux)
-- [Hyprland](https://hyprland.org/) ([Hyprdots](https://github.com/prasanthrangan/hyprdots))
-- [Neovim](https://neovim.io/) ([Lazyvim](https://www.lazyvim.org/))
-- [bash](https://www.gnu.org/software/bash/)
-- [Kitty](https://sw.kovidgoyal.net/kitty/)
+Personal Arch Linux + Hyprland setup, tracked with a bare git repo directly in `$HOME` ([Arch wiki pattern](https://wiki.archlinux.org/title/Dotfiles#Tracking_dotfiles_directly_with_Git)).
 
+Only hand-maintained overrides are tracked — HyDE-managed stock files stay untracked so framework updates produce no diff. Secrets live in gitignored `~/.secrets` / `~/.gitconfig-private`, sourced at runtime.
 
-<details>
-  <summary>Screenshots</summary>
+## Stack
 
-  ![1](Pictures/Screenshots/Desktop/1.png)
+- [Arch Linux](https://wiki.archlinux.org/title/Arch_Linux) + [Hyprland](https://hyprland.org/) ([HyDE](https://github.com/HyDE-Project/HyDE) framework)
+- [kitty](https://sw.kovidgoyal.net/kitty/) + [starship](https://starship.rs/) + bash
+- [Neovim](https://neovim.io/) ([LazyVim](https://www.lazyvim.org/))
+- btop, cava, mpv, fastfetch
 
-  ![2](Pictures/Screenshots/Desktop/2.png)
+## Restore on a fresh machine
 
-</details>
+```bash
+git clone --bare https://github.com/creamy-ghost/dotfiles.git "$HOME/.dotfiles"
+git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" checkout
+pacman -S --needed - < .packages.txt
+```
+
+Then install HyDE, and let it regenerate its own managed configs around these overrides.
+
+## Layout
+
+```
+.bashrc, .profile          shell entry points
+.gitconfig                 git aliases + include for private identity
+.config/hypr/custom/       HyDE-agnostic Hyprland overrides (binds, shaders, scripts)
+.config/kitty-custom/      kitty config (unmanaged, via KITTY_CONFIG_DIRECTORY)
+.config/nvim/              LazyVim config
+.config/{btop,cava,fastfetch,mpv,zsh}/
+.packages.txt              pacman -Qqe manifest for restore
+```
+
+<!-- rice screenshots: retake with static fastfetch user strings before adding -->

@@ -45,14 +45,12 @@ hl.unbind("SUPER + CONTROL + ALT + RIGHT")
 -- Window rules
 hl.window_rule({ match = { class = "telegram-desktop" }, float = true })
 hl.window_rule({ match = { class = "firefox" }, opacity = 0.97 })
-hl.window_rule({ match = { class = "clash-verge" }, workspace = "4" })
 
 -- App binds
 hl.bind("SUPER + D", hl.dsp.exec_cmd("telegram-desktop"))
 hl.bind("SUPER + F", hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("foliate"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd("LD_PRELOAD=/usr/local/lib/spotify-adblock.so spotify"))
-hl.bind("SUPER + N", hl.dsp.exec_cmd("clash-verge"))
 
 -- Fullscreen toggle (exclusive — hides panels/margins)
 local function toggle_fullscreen()

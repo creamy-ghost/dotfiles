@@ -44,3 +44,4 @@ Pictures/
 .ServiceHub/
 
 **/.claude/settings.local.json
+.gitconfig-private

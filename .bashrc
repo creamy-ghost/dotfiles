@@ -48,3 +48,7 @@ export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init --path)"
 eval "$(pyenv init -)"
 
+
+
+# droid fleet
+export PATH="$HOME/Projects/droid-mgmt/bin:$PATH"
